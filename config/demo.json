@@ -1,0 +1,16 @@
+{
+  "_comment": "Live demo config: exercises every health classification against public test endpoints.",
+  "timeout": 5,
+  "response_time_threshold_ms": 1000,
+  "max_workers": 5,
+  "endpoints": [
+    { "name": "Google (healthy)",       "url": "https://www.google.com" },
+    { "name": "Httpbin 200 (healthy)",  "url": "https://httpbin.org/status/200" },
+    { "name": "Httpbin slow (degraded)","url": "https://httpbin.org/delay/2", "threshold_override": 500 },
+    { "name": "Httpbin 301 (redirect)", "url": "https://httpbin.org/status/301" },
+    { "name": "Httpbin 404 (unhealthy)","url": "https://httpbin.org/status/404" },
+    { "name": "Httpbin 503 (unhealthy)","url": "https://httpbin.org/status/503" },
+    { "name": "Slow API (timeout)",     "url": "https://httpbin.org/delay/10", "timeout_override": 2 },
+    { "name": "Bad DNS (unreachable)",  "url": "https://this-domain-does-not-exist.invalid" }
+  ]
+}

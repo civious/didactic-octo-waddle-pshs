@@ -1,0 +1,23 @@
+{
+  "timeout": 5,
+  "response_time_threshold_ms": 1000,
+  "max_workers": 5,
+  "endpoints": [
+    {
+      "name": "1Gov Workspace",
+      "url": "https://workspace.example.com/health"
+    },
+    {
+      "name": "ECMS",
+      "url": "https://ecms.example.com/health"
+    },
+    {
+      "name": "CuBOSS",
+      "url": "https://cuboss.example.com/health"
+    },
+    {
+      "name": "GovOTP",
+      "url": "https://govotp.example.com/health"
+    }
+  ]
+}

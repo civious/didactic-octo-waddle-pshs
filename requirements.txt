@@ -1,0 +1,20 @@
+# Production Service Health Monitoring - dependencies
+#
+# Core: all the CLI monitor (main.py) needs. Concurrency uses ThreadPoolExecutor
+# and history uses sqlite3 - both ship with the standard library, so there is
+# nothing to install for them.
+requests==2.32.3
+python-dotenv==1.0.1       # loads .env into the environment
+python-json-logger==2.0.7  # structured JSON log records
+
+# Optional: HTTP API (api.py) and the Redis result cache (--cache / --from-redis).
+# The CLI runs without these installed.
+Flask==3.1.3
+redis==8.1.0               # use redis[hiredis]==8.1.0 for the faster C parser
+
+# Optional: PostgreSQL history backend (see storage/postgres_store.py)
+# psycopg[binary]==3.2.3
+
+# Dev / testing
+pytest==8.3.4
+fakeredis==2.41.0          # 2.41+ required for redis-py 8.x (HELLO handshake)
